@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 700px; font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif; background: #fff; overflow: hidden; }
+
+  .header { background: #48A096; padding: 22px 40px; }
+  .header h1 { font-size: 38px; color: white; font-weight: 800; }
+
+  .boxes { display: flex; gap: 30px; padding: 30px 40px 20px; }
+
+  .box { flex: 1; border-radius: 20px; padding: 28px 30px; }
+  .box-teal { background: #E6F6F4; border: 2px solid #48A096; }
+  .box-pink { background: #FFEBE6; border: 2px solid #DC5046; }
+
+  .box-title { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+  .teal { color: #48A096; }
+  .red { color: #DC5046; }
+
+  .box-divider { height: 3px; background: currentColor; width: 160px; margin-bottom: 14px; }
+  .box-label { font-size: 24px; color: #6E6E78; margin-bottom: 8px; }
+  .box-value { font-size: 46px; font-weight: 800; color: #2D2D37; margin-bottom: 12px; }
+  .box-note { font-size: 22px; color: #6E6E78; line-height: 1.6; }
+  .box-warn { font-size: 24px; font-weight: 700; margin-top: 12px; }
+
+  .guide { margin: 0 40px; background: #F5F5F5; border-radius: 16px; padding: 24px 30px; }
+  .guide-title { font-size: 30px; font-weight: 800; color: #2D2D37; margin-bottom: 16px; }
+  .guide-row { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #E5E5E5; font-size: 24px; }
+  .guide-row:last-child { border-bottom: none; }
+  .guide-period { width: 200px; font-weight: 700; color: #48A096; }
+  .guide-desc { color: #2D2D37; }
+</style>
+</head>
+<body>
+  <div class="header"><h1>화장품 유통기한, 제대로 알고 계신가요?</h1></div>
+
+  <div class="boxes">
+    <div class="box box-teal">
+      <div class="box-title teal">미개봉 유통기한</div>
+      <div class="box-divider teal" style="background:#48A096;"></div>
+      <div class="box-label">제조일 기준</div>
+      <div class="box-value">2 ~ 3년</div>
+      <div class="box-note">용기 하단 또는 측면에 표기<br>예) 2024.03 ~ 2027.02</div>
+    </div>
+    <div class="box box-pink">
+      <div class="box-title red">개봉 후 사용기한 (PAO)</div>
+      <div class="box-divider" style="background:#DC5046; height:3px; width:200px; margin-bottom:14px;"></div>
+      <div class="box-label">열린 용기 아이콘으로 표시</div>
+      <div class="box-value">12M = 개봉 후 12개월</div>
+      <div class="box-warn red">⚠ 대부분의 소비자가 모르는 정보!</div>
+      <div class="box-note" style="margin-top:8px;">개봉일을 직접 라벨로 표시하세요</div>
+    </div>
+  </div>
+
+  <div class="guide">
+    <div class="guide-title">💡 PAO별 교체 가이드</div>
+    <div class="guide-row">
+      <span class="guide-period">6M (6개월)</span>
+      <span class="guide-desc">아이크림, 립밤, 마스카라 — 눈·입 주변 제품</span>
+    </div>
+    <div class="guide-row">
+      <span class="guide-period">12M (12개월)</span>
+      <span class="guide-desc">크림, 세럼, 앰플 — 가장 흔한 기준</span>
+    </div>
+    <div class="guide-row">
+      <span class="guide-period">24M (24개월)</span>
+      <span class="guide-desc">선크림, 자외선차단제, 파운데이션</span>
+    </div>
+  </div>
+</body>
+</html>

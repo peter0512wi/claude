@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 800px; overflow: hidden; background: #FAFAF5; }
+</style>
+</head>
+<body>
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+<defs>
+
+  <!-- Collagen fiber wavy pattern (dermis) -->
+  <pattern id="collagen" x="0" y="0" width="60" height="22" patternUnits="userSpaceOnUse">
+    <path d="M0,8 C10,2 20,14 30,8 C40,2 50,14 60,8" stroke="#C06448" stroke-width="1.2" fill="none" opacity="0.45"/>
+    <path d="M0,16 C12,10 22,22 32,16 C42,10 52,22 62,16" stroke="#B05840" stroke-width="1" fill="none" opacity="0.3"/>
+  </pattern>
+
+  <!-- Fat lobules (hypodermis) -->
+  <pattern id="fatcells" x="0" y="0" width="56" height="44" patternUnits="userSpaceOnUse">
+    <ellipse cx="14" cy="14" rx="11" ry="9" fill="none" stroke="#C09030" stroke-width="1.2" opacity="0.55"/>
+    <ellipse cx="40" cy="14" rx="11" ry="9" fill="none" stroke="#B08028" stroke-width="1.2" opacity="0.55"/>
+    <ellipse cx="27" cy="34" rx="11" ry="8" fill="none" stroke="#C09030" stroke-width="1" opacity="0.45"/>
+  </pattern>
+
+  <!-- Keratin brick pattern (stratum corneum) -->
+  <pattern id="keratin" x="0" y="0" width="30" height="12" patternUnits="userSpaceOnUse">
+    <rect width="30" height="12" fill="#DDBA94"/>
+    <rect x="0" y="0" width="14" height="5.5" fill="none" stroke="#C4A07A" stroke-width="0.6" opacity="0.7"/>
+    <rect x="16" y="0" width="14" height="5.5" fill="none" stroke="#C4A07A" stroke-width="0.6" opacity="0.7"/>
+    <rect x="7" y="6" width="16" height="5.5" fill="none" stroke="#C4A07A" stroke-width="0.6" opacity="0.7"/>
+  </pattern>
+
+  <!-- Sunscreen film dots -->
+  <pattern id="sunscreen-dots" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+    <circle cx="7" cy="7" r="3.5" fill="#A8D4D0" opacity="0.5"/>
+  </pattern>
+
+  <!-- Gradients -->
+  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#DDF0FA"/>
+    <stop offset="100%" stop-color="#C8E4F4"/>
+  </linearGradient>
+  <linearGradient id="sunscreenGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#B4DDD8" stop-opacity="0.72"/>
+    <stop offset="100%" stop-color="#88C8C2" stop-opacity="0.9"/>
+  </linearGradient>
+  <linearGradient id="epidGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#E8B48A"/>
+    <stop offset="100%" stop-color="#D49870"/>
+  </linearGradient>
+  <linearGradient id="dermisGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#D07858"/>
+    <stop offset="100%" stop-color="#B86040"/>
+  </linearGradient>
+  <linearGradient id="hypoGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#EDD080"/>
+    <stop offset="100%" stop-color="#D8BA60"/>
+  </linearGradient>
+  <linearGradient id="bgPage" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FAFAF5"/>
+    <stop offset="100%" stop-color="#F2EDE4"/>
+  </linearGradient>
+  <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#FFFBE0"/>
+    <stop offset="40%" stop-color="#FFE040"/>
+    <stop offset="75%" stop-color="#FFA020" stop-opacity="0.4"/>
+    <stop offset="100%" stop-color="#FF8000" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sunCore" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#FFFFFF"/>
+    <stop offset="50%" stop-color="#FFEE60"/>
+    <stop offset="100%" stop-color="#FFD020"/>
+  </radialGradient>
+
+  <!-- Arrow markers -->
+  <marker id="mUVA" viewBox="0 0 10 7" markerWidth="7" markerHeight="5" refX="9" refY="3.5" orient="auto">
+    <polygon points="0,0 10,3.5 0,7" fill="#D06010"/>
+  </marker>
+  <marker id="mUVB" viewBox="0 0 10 7" markerWidth="7" markerHeight="5" refX="9" refY="3.5" orient="auto">
+    <polygon points="0,0 10,3.5 0,7" fill="#6030B8"/>
+  </marker>
+  <marker id="mRefl" viewBox="0 0 10 7" markerWidth="7" markerHeight="5" refX="9" refY="3.5" orient="auto">
+    <polygon points="0,0 10,3.5 0,7" fill="#2A8880"/>
+  </marker>
+  <marker id="mDot" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="4" refY="4" orient="auto">
+    <circle cx="4" cy="4" r="3.5" fill="#4A3828"/>
+  </marker>
+
+  <!-- Shadow filter -->
+  <filter id="layerShadow" x="-5%" y="-5%" width="110%" height="110%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000018"/>
+  </filter>
+  <filter id="glowSun" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="6" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+</defs>
+
+<!-- ═══════════════════════════════════════════
+     PAGE BACKGROUND
+═══════════════════════════════════════════ -->
+<rect width="1200" height="800" fill="url(#bgPage)"/>
+
+<!-- ═══════════════════════════════════════════
+     HEADER BAR
+═══════════════════════════════════════════ -->
+<rect x="0" y="0" width="1200" height="52" fill="#1E1A15"/>
+<line x1="0" y1="52" x2="1200" y2="52" stroke="#7A6040" stroke-width="1.5"/>
+<!-- Corner decorations -->
+<rect x="10" y="10" width="32" height="32" fill="none" stroke="#7A6040" stroke-width="1"/>
+<rect x="1158" y="10" width="32" height="32" fill="none" stroke="#7A6040" stroke-width="1"/>
+<text x="600" y="28" text-anchor="middle" font-size="19" font-weight="bold" fill="#F0EAD8" letter-spacing="3">
+  자외선(UV) 침투와 피부 방어 기전
+</text>
+<text x="600" y="45" text-anchor="middle" font-size="10" fill="#9A8868" letter-spacing="2" font-style="italic">
+  FIG. 1  ·  MECHANISM OF UV RADIATION &amp; PHOTOPROTECTION  ·  SCHEMATIC CROSS-SECTION
+</text>
+
+<!-- ═══════════════════════════════════════════
+     ILLUSTRATION BORDER
+═══════════════════════════════════════════ -->
+<rect x="108" y="62" width="734" height="690" fill="none" stroke="#B8A888" stroke-width="1.5"/>
+<rect x="110" y="64" width="730" height="686" fill="none" stroke="#D8C8A8" stroke-width="0.5"/>
+
+<!-- ═══════════════════════════════════════════
+     SKIN LAYERS
+═══════════════════════════════════════════ -->
+
+<!-- 1. Air / Sky zone -->
+<rect x="110" y="64" width="730" height="100" fill="url(#skyGrad)"/>
+
+<!-- Sun glow halo -->
+<circle cx="475" cy="100" r="55" fill="url(#sunGlow)" filter="url(#glowSun)"/>
+
+<!-- 2. Sunscreen film layer -->
+<rect x="110" y="164" width="730" height="30" fill="url(#sunscreenGrad)"/>
+<rect x="110" y="164" width="730" height="30" fill="url(#sunscreen-dots)" opacity="0.6"/>
+<line x1="110" y1="164" x2="840" y2="164" stroke="#5ABCB4" stroke-width="2"/>
+<line x1="110" y1="194" x2="840" y2="194" stroke="#4AACAA" stroke-width="1.2"/>
+
+<!-- 3. Stratum Corneum -->
+<rect x="110" y="194" width="730" height="40" fill="url(#keratin)"/>
+<line x1="110" y1="234" x2="840" y2="234" stroke="#C0965A" stroke-width="1.2"/>
+
+<!-- 4. Epidermis (viable) -->
+<rect x="110" y="234" width="730" height="130" fill="url(#epidGrad)"/>
+<line x1="110" y1="364" x2="840" y2="364" stroke="#8B5A38" stroke-width="1.5" stroke-dasharray="9,5"/>
+
+<!-- 5. Dermis -->
+<rect x="110" y="364" width="730" height="210" fill="url(#dermisGrad)" filter="url(#layerShadow)"/>
+<rect x="110" y="364" width="730" height="210" fill="url(#collagen)" opacity="0.8"/>
+
+<!-- 6. Hypodermis -->
+<rect x="110" y="574" width="730" height="176" fill="url(#hypoGrad)"/>
+<rect x="110" y="574" width="730" height="176" fill="url(#fatcells)" opacity="0.85"/>
+<line x1="110" y1="574" x2="840" y2="574" stroke="#8B6820" stroke-width="1.5"/>
+
+<!-- ═══════════════════════════════════════════
+     CELLULAR DETAIL: Melanocytes
+═══════════════════════════════════════════ -->
+<!-- Melanocyte at base of epidermis — branched cells -->
+<g opacity="0.88" fill="#5A2E18">
+  <!-- Melanocyte 1 -->
+  <ellipse cx="280" cy="355" rx="13" ry="7" fill="#5A2E18"/>
+  <path d="M278,348 C272,338 262,333 256,326" stroke="#5A2E18" stroke-width="1.8" fill="none"/>
+  <path d="M282,347 C288,337 298,332 304,324" stroke="#5A2E18" stroke-width="1.8" fill="none"/>
+  <path d="M275,347 C270,340 268,330 265,322" stroke="#5A2E18" stroke-width="1.6" fill="none"/>
+  <!-- Melanocyte 2 -->
+  <ellipse cx="490" cy="357" rx="13" ry="7" fill="#5A2E18"/>
+  <path d="M488,350 C482,340 474,335 468,327" stroke="#5A2E18" stroke-width="1.8" fill="none"/>
+  <path d="M494,349 C500,339 508,333 514,326" stroke="#5A2E18" stroke-width="1.8" fill="none"/>
+  <path d="M485,349 C481,341 479,333 476,325" stroke="#5A2E18" stroke-width="1.6" fill="none"/>
+  <!-- Melanocyte 3 -->
+  <ellipse cx="680" cy="354" rx="13" ry="7" fill="#5A2E18"/>
+  <path d="M678,347 C672,337 665,332 660,324" stroke="#5A2E18" stroke-width="1.8" fill="none"/>
+  <path d="M684,346 C690,337 696,331 702,324" stroke="#5A2E18" stroke-width="1.8" fill="none"/>
+</g>
+
+<!-- Melanin granules scattered in epidermis -->
+<g fill="#7B4430" opacity="0.6">
+  <circle cx="265" cy="285" r="2.8"/><circle cx="278" cy="273" r="2.2"/>
+  <circle cx="292" cy="290" r="2.8"/><circle cx="305" cy="278" r="2"/>
+  <circle cx="476" cy="280" r="2.8"/><circle cx="489" cy="270" r="2.2"/>
+  <circle cx="502" cy="283" r="2.5"/><circle cx="516" cy="274" r="2"/>
+  <circle cx="665" cy="278" r="2.8"/><circle cx="679" cy="268" r="2.2"/>
+  <circle cx="692" cy="281" r="2.5"/>
+</g>
+
+<!-- Keratinocyte nuclei (small ovals in epidermis) -->
+<g fill="none" stroke="#B07840" stroke-width="0.9" opacity="0.4">
+  <ellipse cx="220" cy="270" rx="8" ry="5"/><ellipse cx="240" cy="290" rx="8" ry="5"/>
+  <ellipse cx="350" cy="275" rx="8" ry="5"/><ellipse cx="380" cy="260" rx="7" ry="4"/>
+  <ellipse cx="550" cy="268" rx="8" ry="5"/><ellipse cx="570" cy="285" rx="7" ry="4"/>
+  <ellipse cx="720" cy="272" rx="8" ry="5"/><ellipse cx="745" cy="260" rx="7" ry="4"/>
+</g>
+
+<!-- ═══════════════════════════════════════════
+     CELLULAR DETAIL: Dermis structures
+═══════════════════════════════════════════ -->
+
+<!-- Collagen fibers (manual) -->
+<g stroke="#A05030" stroke-width="1.4" fill="none" opacity="0.5">
+  <path d="M130,400 C160,393 190,408 220,400 C250,393 280,408 310,400"/>
+  <path d="M320,400 C350,393 380,408 410,400 C440,392 470,407 500,400"/>
+  <path d="M510,400 C540,393 570,408 600,400 C630,392 660,407 690,400 C720,393 750,407 780,400"/>
+  <path d="M130,424 C165,416 195,432 225,424 C255,416 285,432 320,424 C355,416 385,432 420,424"/>
+  <path d="M430,424 C465,416 495,432 530,424 C565,416 595,432 630,424 C665,416 695,432 730,424"/>
+  <path d="M130,460 C170,452 200,468 240,460 C280,452 320,468 360,460 C400,452 440,468 480,460"/>
+  <path d="M490,460 C530,452 560,468 600,460 C640,452 670,468 710,460 C740,452 770,467 800,460"/>
+  <path d="M130,494 C175,486 210,502 250,494 C290,486 330,502 375,494 C415,486 450,502 490,494 C530,486 565,502 600,494"/>
+  <path d="M610,494 C650,486 685,502 720,494 C750,487 775,501 800,494"/>
+  <path d="M130,528 C175,520 215,536 260,528 C305,520 345,536 390,528 C435,520 475,536 520,528 C560,520 600,535 640,528 C680,521 715,534 750,528"/>
+</g>
+
+<!-- Capillary blood vessel -->
+<path d="M130,446 C180,439 230,453 280,446 C330,439 380,453 430,442 C480,431 530,445 580,438"
+      stroke="#C03030" stroke-width="3.5" fill="none" opacity="0.45"/>
+<path d="M600,458 C640,451 680,463 720,456 C755,450 780,460 820,453"
+      stroke="#CC2828" stroke-width="3" fill="none" opacity="0.4"/>
+<!-- Capillary loops -->
+<path d="M340,382 C335,390 325,405 318,415 C325,420 340,415 345,405 C348,396 345,385 340,382Z"
+      fill="none" stroke="#C03030" stroke-width="2" opacity="0.4"/>
+<path d="M620,380 C615,388 606,403 600,413 C607,418 620,413 624,404 C628,394 625,383 620,380Z"
+      fill="none" stroke="#CC2828" stroke-width="2" opacity="0.38"/>
+
+<!-- ═══════════════════════════════════════════
+     SUN
+═══════════════════════════════════════════ -->
+<!-- Sun rays (decorative lines) -->
+<g stroke="#FFD030" stroke-width="2" opacity="0.65" stroke-linecap="round">
+  <line x1="475" y1="62" x2="475" y2="54"/>
+  <line x1="499" y1="67" x2="507" y2="60"/>
+  <line x1="516" y1="82" x2="526" y2="77"/>
+  <line x1="522" y1="102" x2="534" y2="102"/>
+  <line x1="516" y1="120" x2="526" y2="127"/>
+  <line x1="451" y1="67" x2="443" y2="60"/>
+  <line x1="434" y1="82" x2="424" y2="77"/>
+  <line x1="428" y1="102" x2="416" y2="102"/>
+  <line x1="434" y1="120" x2="424" y2="127"/>
+  <line x1="499" y1="135" x2="506" y2="142"/>
+  <line x1="451" y1="135" x2="444" y2="142"/>
+</g>
+<!-- Sun halo -->
+<circle cx="475" cy="100" r="42" fill="url(#sunGlow)" opacity="0.8"/>
+<!-- Sun body -->
+<circle cx="475" cy="100" r="22" fill="url(#sunCore)" filter="url(#glowSun)"/>
+<circle cx="475" cy="100" r="16" fill="#FFED50"/>
+<circle cx="475" cy="100" r="10" fill="#FFFFFF" opacity="0.7"/>
+
+<!-- ═══════════════════════════════════════════
+     UV RAYS
+═══════════════════════════════════════════ -->
+
+<!-- ── UVB Ray A: hits sunscreen → REFLECTED ── -->
+<line x1="435" y1="127" x2="402" y2="164"
+      stroke="#6030B8" stroke-width="2.8" opacity="0.92" marker-end="url(#mUVB)"/>
+<!-- Reflection arrow -->
+<line x1="402" y1="164" x2="378" y2="136"
+      stroke="#2A9090" stroke-width="2.4" marker-end="url(#mRefl)" opacity="0.88"/>
+
+<!-- ── UVB Ray B: penetrates sunscreen, absorbed stratum corneum ── -->
+<line x1="457" y1="127" x2="442" y2="194"
+      stroke="#6030B8" stroke-width="2.8" opacity="0.85" marker-end="url(#mUVB)"/>
+<line x1="442" y1="194" x2="437" y2="225"
+      stroke="#6030B8" stroke-width="1.8" opacity="0.4" stroke-dasharray="5,4"/>
+<!-- Absorbed indicator (X mark) -->
+<g stroke="#6030B8" stroke-width="2" opacity="0.6">
+  <line x1="431" y1="228" x2="443" y2="240"/>
+  <line x1="443" y1="228" x2="431" y2="240"/>
+</g>
+
+<!-- ── UVB Ray C: hits sunscreen → REFLECTED ── -->
+<line x1="508" y1="127" x2="535" y2="164"
+      stroke="#6030B8" stroke-width="2.8" opacity="0.88" marker-end="url(#mUVB)"/>
+<line x1="535" y1="164" x2="558" y2="135"
+      stroke="#2A9090" stroke-width="2.4" marker-end="url(#mRefl)" opacity="0.85"/>
+
+<!-- ── UVA Ray A: penetrates deep to dermis ── -->
+<line x1="463" y1="127" x2="430" y2="194"
+      stroke="#D06010" stroke-width="2.8" opacity="0.92" marker-end="url(#mUVA)"/>
+<line x1="430" y1="194" x2="405" y2="260"
+      stroke="#D06010" stroke-width="2.6" opacity="0.78" marker-end="url(#mUVA)"/>
+<line x1="405" y1="260" x2="375" y2="340"
+      stroke="#D06010" stroke-width="2.2" opacity="0.6" marker-end="url(#mUVA)"/>
+<line x1="375" y1="340" x2="355" y2="430"
+      stroke="#D06010" stroke-width="1.8" opacity="0.4" marker-end="url(#mUVA)"/>
+<!-- Damage starburst at end -->
+<g stroke="#C04810" stroke-width="1.8" opacity="0.55">
+  <line x1="355" y1="430" x2="343" y2="420"/>
+  <line x1="355" y1="430" x2="367" y2="420"/>
+  <line x1="355" y1="430" x2="348" y2="442"/>
+  <line x1="355" y1="430" x2="363" y2="442"/>
+  <line x1="355" y1="430" x2="340" y2="433"/>
+  <line x1="355" y1="430" x2="370" y2="427"/>
+</g>
+
+<!-- ── UVA Ray B: penetrates to dermis ── -->
+<line x1="490" y1="127" x2="522" y2="194"
+      stroke="#D06010" stroke-width="2.8" opacity="0.88" marker-end="url(#mUVA)"/>
+<line x1="522" y1="194" x2="552" y2="268"
+      stroke="#D06010" stroke-width="2.4" opacity="0.72" marker-end="url(#mUVA)"/>
+<line x1="552" y1="268" x2="572" y2="360"
+      stroke="#D06010" stroke-width="2" opacity="0.52" marker-end="url(#mUVA)"/>
+<line x1="572" y1="360" x2="588" y2="448"
+      stroke="#D06010" stroke-width="1.6" opacity="0.35" marker-end="url(#mUVA)"/>
+
+<!-- Collagen damage annotation in dermis -->
+<text x="395" y="468" font-size="10" fill="#902010" font-style="italic" opacity="0.85">↯ 콜라겐 분해</text>
+
+<!-- ═══════════════════════════════════════════
+     LEFT LABELS (Anatomy)
+═══════════════════════════════════════════ -->
+<g font-size="12.5" fill="#2A1E14">
+
+  <!-- Sunscreen -->
+  <line x1="110" y1="179" x2="72" y2="179" stroke="#3A2E24" stroke-width="1"/>
+  <circle cx="70" cy="179" r="2.2" fill="#3A2E24"/>
+  <text x="66" y="174" text-anchor="end" font-weight="bold" fill="#1A6060">선크림 필름층</text>
+  <text x="66" y="187" text-anchor="end" font-size="9.5" fill="#708080" font-style="italic">Sunscreen Film</text>
+
+  <!-- Stratum Corneum -->
+  <line x1="110" y1="214" x2="72" y2="214" stroke="#3A2E24" stroke-width="1"/>
+  <circle cx="70" cy="214" r="2.2" fill="#3A2E24"/>
+  <text x="66" y="209" text-anchor="end" font-weight="bold">각질층</text>
+  <text x="66" y="222" text-anchor="end" font-size="9.5" fill="#708070" font-style="italic">Stratum Corneum</text>
+
+  <!-- Epidermis -->
+  <line x1="110" y1="299" x2="72" y2="299" stroke="#3A2E24" stroke-width="1"/>
+  <circle cx="70" cy="299" r="2.2" fill="#3A2E24"/>
+  <text x="66" y="294" text-anchor="end" font-weight="bold">표피</text>
+  <text x="66" y="307" text-anchor="end" font-size="9.5" fill="#708070" font-style="italic">Epidermis</text>
+
+  <!-- Melanocyte -->
+  <line x1="267" y1="358" x2="120" y2="338" stroke="#3A2E24" stroke-width="0.9" stroke-dasharray="5,3"/>
+  <line x1="120" y1="338" x2="72" y2="338" stroke="#3A2E24" stroke-width="0.9"/>
+  <circle cx="70" cy="338" r="2.2" fill="#3A2E24"/>
+  <text x="66" y="333" text-anchor="end" fill="#5A2810">흑색소세포</text>
+  <text x="66" y="346" text-anchor="end" font-size="9.5" fill="#708070" font-style="italic">Melanocyte</text>
+
+  <!-- Basement Membrane -->
+  <line x1="110" y1="364" x2="72" y2="370" stroke="#3A2E24" stroke-width="0.9"/>
+  <circle cx="70" cy="370" r="2.2" fill="#3A2E24"/>
+  <text x="66" y="365" text-anchor="end" font-size="11.5">기저막</text>
+  <text x="66" y="377" text-anchor="end" font-size="9.5" fill="#708070" font-style="italic">Basement Membrane</text>
+
+  <!-- Dermis -->
+  <line x1="110" y1="468" x2="72" y2="468" stroke="#3A2E24" stroke-width="1"/>
+  <circle cx="70" cy="468" r="2.2" fill="#3A2E24"/>
+  <text x="66" y="463" text-anchor="end" font-weight="bold">진피</text>
+  <text x="66" y="476" text-anchor="end" font-size="9.5" fill="#708070" font-style="italic">Dermis</text>
+
+  <!-- Capillary -->
+  <line x1="340" y1="410" x2="120" y2="520" stroke="#3A2E24" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.8"/>
+  <line x1="120" y1="520" x2="72" y2="520" stroke="#3A2E24" stroke-width="0.9"/>
+  <circle cx="70" cy="520" r="2.2" fill="#3A2E24"/>
+  <text x="66" y="515" text-anchor="end" fill="#8B1010">모세혈관</text>
+  <text x="66" y="528" text-anchor="end" font-size="9.5" fill="#708070" font-style="italic">Capillary</text>
+
+  <!-- Hypodermis -->
+  <line x1="110" y1="640" x2="72" y2="640" stroke="#3A2E24" stroke-width="1"/>
+  <circle cx="70" cy="640" r="2.2" fill="#3A2E24"/>
+  <text x="66" y="635" text-anchor="end" font-weight="bold">피하지방조직</text>
+  <text x="66" y="648" text-anchor="end" font-size="9.5" fill="#708070" font-style="italic">Hypodermis</text>
+</g>
+
+<!-- ═══════════════════════════════════════════
+     RIGHT PANEL: UV Information Cards
+═══════════════════════════════════════════ -->
+
+<!-- Panel background -->
+<rect x="858" y="62" width="322" height="688" fill="#FAF7F0" stroke="#C8B888" stroke-width="1"/>
+<rect x="860" y="64" width="318" height="684" fill="none" stroke="#E0D0B0" stroke-width="0.5"/>
+
+<!-- Panel title -->
+<rect x="858" y="62" width="322" height="36" fill="#3A2E1E"/>
+<text x="1019" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#F0E8D8" letter-spacing="2">자외선 종류 및 효과</text>
+<text x="1019" y="92" text-anchor="middle" font-size="9" fill="#9A8858" letter-spacing="1" font-style="italic">UV RADIATION GUIDE</text>
+
+<!-- ─── Card 1: UVB ─── -->
+<rect x="872" y="110" width="294" height="105" rx="8" fill="#F0EAFA" stroke="#8050C0" stroke-width="1.5"/>
+<rect x="872" y="110" width="294" height="4" rx="2" fill="#7040C0"/>
+<text x="888" y="132" font-size="16" font-weight="bold" fill="#5020A0">자외선 B (UVB)</text>
+<text x="1148" y="126" text-anchor="end" font-size="11" fill="#9070C0" font-style="italic">280–315 nm</text>
+<line x1="872" y1="140" x2="1166" y2="140" stroke="#C0A8E0" stroke-width="0.8"/>
+<text x="888" y="157" font-size="12" fill="#3A2860">• 피부 표면 주로 영향</text>
+<text x="888" y="173" font-size="12" fill="#3A2860">• 일광화상(sunburn) 유발</text>
+<text x="888" y="189" font-size="12" fill="#3A2860">• 피부암 발생 위험 증가</text>
+<text x="888" y="205" font-size="11" fill="#6050A0" font-style="italic">→ 선크림으로 대부분 차단 가능</text>
+
+<!-- ─── Card 2: UVA ─── -->
+<rect x="872" y="228" width="294" height="105" rx="8" fill="#FEF3E8" stroke="#D07020" stroke-width="1.5"/>
+<rect x="872" y="228" width="294" height="4" rx="2" fill="#D06010"/>
+<text x="888" y="250" font-size="16" font-weight="bold" fill="#A04010">자외선 A (UVA)</text>
+<text x="1148" y="244" text-anchor="end" font-size="11" fill="#C08040" font-style="italic">315–400 nm</text>
+<line x1="872" y1="258" x2="1166" y2="258" stroke="#E0B878" stroke-width="0.8"/>
+<text x="888" y="275" font-size="12" fill="#3A2010">• 진피까지 깊이 침투</text>
+<text x="888" y="291" font-size="12" fill="#3A2010">• 콜라겐·엘라스틴 분해</text>
+<text x="888" y="307" font-size="12" fill="#3A2010">• 기미·잡티·피부 노화 핵심</text>
+<text x="888" y="323" font-size="11" fill="#B05020" font-style="italic">→ PA 등급이 UVA 차단 지표</text>
+
+<!-- ─── Card 3: Physical Block ─── -->
+<rect x="872" y="346" width="294" height="90" rx="8" fill="#EAF7F5" stroke="#2A9090" stroke-width="1.5"/>
+<rect x="872" y="346" width="294" height="4" rx="2" fill="#2A8880"/>
+<text x="888" y="367" font-size="15" font-weight="bold" fill="#1A6060">물리적 차단 (반사)</text>
+<text x="1148" y="362" text-anchor="end" font-size="10" fill="#5A9898" font-style="italic">Physical Block</text>
+<line x1="872" y1="374" x2="1166" y2="374" stroke="#90C8C4" stroke-width="0.8"/>
+<text x="888" y="390" font-size="12" fill="#1A4040">• 징크옥사이드, 티타늄다이옥사이드</text>
+<text x="888" y="406" font-size="12" fill="#1A4040">• 자외선을 피부 표면에서 반사·산란</text>
+<text x="888" y="422" font-size="11" fill="#2A8080" font-style="italic">→ 민감성 피부에 적합 · 즉시 효과</text>
+
+<!-- ─── Card 4: Chemical Absorption ─── -->
+<rect x="872" y="449" width="294" height="90" rx="8" fill="#FEF7E8" stroke="#C09030" stroke-width="1.5"/>
+<rect x="872" y="449" width="294" height="4" rx="2" fill="#C08820"/>
+<text x="888" y="470" font-size="15" font-weight="bold" fill="#8A6010">화학적 흡수</text>
+<text x="1148" y="465" text-anchor="end" font-size="10" fill="#B09040" font-style="italic">Chemical Absorption</text>
+<line x1="872" y1="477" x2="1166" y2="477" stroke="#E0C870" stroke-width="0.8"/>
+<text x="888" y="493" font-size="12" fill="#3A2800">• 아보벤존, 옥시벤존 등</text>
+<text x="888" y="509" font-size="12" fill="#3A2800">• 자외선을 흡수→열 에너지로 변환</text>
+<text x="888" y="525" font-size="11" fill="#9A7010" font-style="italic">→ 도포 후 15~20분 후 효과 발현</text>
+
+<!-- ─── Card 5: Melanin ─── -->
+<rect x="872" y="552" width="294" height="90" rx="8" fill="#F5EDE6" stroke="#7A4828" stroke-width="1.5"/>
+<rect x="872" y="552" width="294" height="4" rx="2" fill="#6A3818"/>
+<text x="888" y="573" font-size="15" font-weight="bold" fill="#4A2010">멜라닌 자연 방어</text>
+<text x="1148" y="568" text-anchor="end" font-size="10" fill="#9A6840" font-style="italic">Melanin Defense</text>
+<line x1="872" y1="580" x2="1166" y2="580" stroke="#C09870" stroke-width="0.8"/>
+<text x="888" y="596" font-size="12" fill="#2A1800">• 흑색소세포가 멜라닌 색소 생성</text>
+<text x="888" y="612" font-size="12" fill="#2A1800">• UV 흡수해 피부세포 핵 보호</text>
+<text x="888" y="628" font-size="11" fill="#7A4820" font-style="italic">→ 과다 생성 시 기미·색소침착 유발</text>
+
+<!-- ─── SPF/PA Mini Legend ─── -->
+<rect x="872" y="655" width="294" height="85" rx="8" fill="#2A2218" stroke="#5A4828" stroke-width="1"/>
+<text x="1019" y="676" text-anchor="middle" font-size="13" font-weight="bold" fill="#F0E8D0" letter-spacing="1">권장 기준</text>
+<line x1="880" y1="681" x2="1158" y2="681" stroke="#6A5838" stroke-width="0.8"/>
+<text x="888" y="697" font-size="12" fill="#E0C880">SPF</text>
+<text x="916" y="697" font-size="12" fill="#B0A888">30 이상 (일상) · 50+ (야외)</text>
+<text x="888" y="714" font-size="12" fill="#E0C880">PA</text>
+<text x="916" y="714" font-size="12" fill="#B0A888">+++ 이상 권장</text>
+<text x="888" y="731" font-size="12" fill="#E0C880">용량</text>
+<text x="916" y="731" font-size="12" fill="#B0A888">500원 동전 크기 (2g/회)</text>
+
+<!-- ═══════════════════════════════════════════
+     SCALE & NOTES
+═══════════════════════════════════════════ -->
+<!-- Scale bar -->
+<line x1="640" y1="716" x2="760" y2="716" stroke="#5A4828" stroke-width="1.5"/>
+<line x1="640" y1="711" x2="640" y2="721" stroke="#5A4828" stroke-width="1.5"/>
+<line x1="760" y1="711" x2="760" y2="721" stroke="#5A4828" stroke-width="1.5"/>
+<text x="700" y="735" text-anchor="middle" font-size="11" fill="#5A4828" font-style="italic">≈ 2 mm (모식도 · Not to scale)</text>
+
+<!-- Figure number -->
+<text x="120" y="748" font-size="11" fill="#7A6848" font-style="italic">Fig. 1 — 피부 단면의 자외선 침투 및 선크림 방어 기전 모식도</text>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER BAR
+═══════════════════════════════════════════ -->
+<rect x="0" y="756" width="1200" height="44" fill="#1E1A15"/>
+<line x1="0" y1="756" x2="1200" y2="756" stroke="#7A6040" stroke-width="1"/>
+<text x="600" y="775" text-anchor="middle" font-size="11" fill="#C0A870" letter-spacing="2">
+  이 그림은 교육 목적의 모식도입니다 · All structures are schematic for educational use
+</text>
+<text x="600" y="792" text-anchor="middle" font-size="10" fill="#7A6848" letter-spacing="1">
+  피부복원소  ·  청담 멜로우 클리닉  ·  피부과 전문의 박복원  ·  @derma__bk
+</text>
+
+</svg>
+</body>
+</html>

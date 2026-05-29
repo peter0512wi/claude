@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 700px; overflow: hidden; font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
+  .container {
+    width: 1200px; height: 700px;
+    background: #F8F9FA;
+    padding: 45px 55px;
+    position: relative;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .header-icon {
+    width: 48px; height: 48px;
+    background: #48A096;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .header-title { font-size: 30px; font-weight: 800; color: #1a1a1a; }
+  .header-title span { color: #48A096; }
+  .header-sub { font-size: 16px; color: #888; margin-top: 3px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    height: 520px;
+  }
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+  }
+  .card-teal::before { background: #48A096; }
+  .card-red::before { background: #DC5046; }
+  .card-gold::before { background: #E8A840; }
+  .card-navy::before { background: #4A5568; }
+
+  .card-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    width: fit-content;
+  }
+  .label-teal { background: #EBF5F4; color: #48A096; }
+  .label-red { background: #FEF0EF; color: #DC5046; }
+  .label-gold { background: #FEF7EB; color: #D97706; }
+  .label-navy { background: #EDF2F7; color: #4A5568; }
+
+  .card-title { font-size: 22px; font-weight: 800; color: #1a1a1a; margin-bottom: 16px; }
+
+  /* Card 1: SPF vs PA */
+  .compare-row {
+    display: flex;
+    gap: 14px;
+    flex: 1;
+  }
+  .compare-item {
+    flex: 1;
+    background: #F8F9FA;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .compare-num { font-size: 40px; font-weight: 900; color: #48A096; }
+  .compare-unit { font-size: 14px; color: #888; margin-top: 2px; }
+  .compare-desc { font-size: 14px; color: #555; margin-top: 8px; line-height: 1.5; }
+  .vs-divider { display: flex; align-items: center; font-size: 16px; font-weight: 700; color: #ccc; }
+
+  /* Card 2: 물리 vs 화학 */
+  .type-row { display: flex; gap: 14px; flex: 1; }
+  .type-item { flex: 1; border-radius: 12px; padding: 16px; }
+  .type-physical { background: #EBF5F4; }
+  .type-chemical { background: #FEF7EB; }
+  .type-name { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+  .type-physical .type-name { color: #48A096; }
+  .type-chemical .type-name { color: #D97706; }
+  .type-ingredient { font-size: 12px; color: #777; margin-bottom: 10px; font-style: italic; }
+  .type-pros, .type-cons { font-size: 13px; color: #444; line-height: 1.6; }
+  .pro { color: #48A096; font-weight: 600; }
+  .con { color: #DC5046; font-weight: 600; }
+
+  /* Card 3: 사용량 */
+  .amount-visual {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .coin-circle {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E8A840, #d4922a);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(232,168,64,0.35);
+  }
+  .coin-text { color: white; font-size: 13px; font-weight: 800; text-align: center; line-height: 1.3; }
+  .amount-info { flex: 1; }
+  .amount-big { font-size: 42px; font-weight: 900; color: #E8A840; }
+  .amount-unit { font-size: 16px; color: #888; }
+  .amount-tip { font-size: 14px; color: #555; margin-top: 8px; line-height: 1.6; }
+  .amount-warn { background: #FEF0EF; border-radius: 10px; padding: 10px 14px; margin-top: 10px; font-size: 13px; color: #DC5046; font-weight: 600; }
+
+  /* Card 4: 덧바르기 */
+  .timeline { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .time-item { display: flex; align-items: center; gap: 14px; }
+  .time-dot {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #48A096;
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .time-dot.inactive { background: #E2E8F0; color: #718096; }
+  .time-content { flex: 1; }
+  .time-title { font-size: 16px; font-weight: 700; color: #1a1a1a; }
+  .time-desc { font-size: 13px; color: #777; margin-top: 2px; }
+  .time-line { width: 2px; height: 16px; background: #E2E8F0; margin-left: 21px; }
+
+  .footer-tag {
+    position: absolute;
+    bottom: 20px; right: 30px;
+    font-size: 13px; color: #bbb;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-icon">☀️</div>
+    <div>
+      <div class="header-title">선크림 <span>핵심 정보</span> 한눈에 보기</div>
+      <div class="header-sub">피부과 전문의 박복원 | 청담 멜로우 클리닉</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Card 1: SPF vs PA -->
+    <div class="card card-teal">
+      <div class="card-label label-teal">SPF · PA 차이</div>
+      <div class="card-title">자외선 차단 지수 이해하기</div>
+      <div class="compare-row">
+        <div class="compare-item">
+          <div class="compare-num">SPF</div>
+          <div class="compare-unit">자외선 B 차단</div>
+          <div class="compare-desc">일광화상 유발<br>SPF 30 = 97% 차단<br>SPF 50 = 98% 차단</div>
+        </div>
+        <div class="vs-divider">VS</div>
+        <div class="compare-item">
+          <div class="compare-num">PA</div>
+          <div class="compare-unit">자외선 A 차단</div>
+          <div class="compare-desc">피부 노화·기미 유발<br>PA+++ 이상 권장<br>PA++++ 최고 등급</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: 물리 vs 화학 -->
+    <div class="card card-red">
+      <div class="card-label label-red">성분 종류</div>
+      <div class="card-title">물리적 vs 화학적 선크림</div>
+      <div class="type-row">
+        <div class="type-item type-physical">
+          <div class="type-name">🪨 물리적</div>
+          <div class="type-ingredient">징크옥사이드, 티타늄다이옥사이드</div>
+          <div class="type-pros"><span class="pro">✓</span> 민감성·아토피 적합<br><span class="pro">✓</span> 즉시 효과 발생</div>
+          <div class="type-cons" style="margin-top:6px"><span class="con">✗</span> 백탁 현상<br><span class="con">✗</span> 무거운 발림</div>
+        </div>
+        <div class="type-item type-chemical">
+          <div class="type-name">🧪 화학적</div>
+          <div class="type-ingredient">아보벤존, 옥시벤존 등</div>
+          <div class="type-pros"><span class="pro">✓</span> 가볍고 투명<br><span class="pro">✓</span> 백탁 없음</div>
+          <div class="type-cons" style="margin-top:6px"><span class="con">✗</span> 민감 피부 자극<br><span class="con">✗</span> 15~20분 후 효과</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: 사용량 -->
+    <div class="card card-gold">
+      <div class="card-label label-gold">올바른 사용량</div>
+      <div class="card-title">얼마나 발라야 할까?</div>
+      <div class="amount-visual">
+        <div class="coin-circle">
+          <div class="coin-text">500원<br>동전</div>
+        </div>
+        <div class="amount-info">
+          <div><span class="amount-big">2g</span> <span class="amount-unit">/ 회</span></div>
+          <div class="amount-tip">얼굴 전체 기준.<br>대부분 실제 필요량의<br><strong>1/3만 바르고 있어요.</strong></div>
+          <div class="amount-warn">⚠ 적게 바르면 SPF 효과 급감!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: 덧바르기 타임라인 -->
+    <div class="card card-navy">
+      <div class="card-label label-navy">재도포 타이밍</div>
+      <div class="card-title">언제 덧발라야 할까?</div>
+      <div class="timeline">
+        <div class="time-item">
+          <div class="time-dot">외출<br>전</div>
+          <div class="time-content">
+            <div class="time-title">화학적: 15~20분 전 도포</div>
+            <div class="time-desc">물리적: 바로 효과 발생</div>
+          </div>
+        </div>
+        <div class="time-line"></div>
+        <div class="time-item">
+          <div class="time-dot">2~3<br>시간</div>
+          <div class="time-content">
+            <div class="time-title">첫 번째 덧바르기</div>
+            <div class="time-desc">선스틱·파우더로 간편하게</div>
+          </div>
+        </div>
+        <div class="time-line"></div>
+        <div class="time-item">
+          <div class="time-dot inactive">물·땀</div>
+          <div class="time-content">
+            <div class="time-title">물·땀 후 즉시 재도포</div>
+            <div class="time-desc">야외 활동·수영 후 필수</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-tag">피부복원소 유튜브 | @derma__bk</div>
+</div>
+</body>
+</html>

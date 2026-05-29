@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1200px; height: 820px;
+    background: #F7F4EE;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1200 820" xmlns="http://www.w3.org/2000/svg" width="1200" height="820">
+  <defs>
+    <!-- Hatching for stratum corneum -->
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#C8B89A" stroke-width="1.2"/>
+    </pattern>
+    <!-- Epidermis texture -->
+    <pattern id="epidermis" patternUnits="userSpaceOnUse" width="20" height="12">
+      <ellipse cx="10" cy="6" rx="8" ry="4" fill="none" stroke="#D4A574" stroke-width="0.8" opacity="0.5"/>
+    </pattern>
+    <!-- Papillary dermis -->
+    <pattern id="papillary" patternUnits="userSpaceOnUse" width="16" height="16">
+      <path d="M0,8 Q4,2 8,8 Q12,14 16,8" fill="none" stroke="#C49A6C" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <!-- Reticular dermis collagen -->
+    <pattern id="collagen" patternUnits="userSpaceOnUse" width="22" height="14">
+      <path d="M0,7 Q5,1 11,7 Q17,13 22,7" fill="none" stroke="#A07850" stroke-width="1.1" opacity="0.4"/>
+      <path d="M0,3 Q5,9 11,3 Q17,-3 22,3" fill="none" stroke="#A07850" stroke-width="0.8" opacity="0.3"/>
+    </pattern>
+    <!-- Fat lobule -->
+    <pattern id="fat" patternUnits="userSpaceOnUse" width="24" height="18">
+      <ellipse cx="12" cy="9" rx="9" ry="6" fill="#F5E6C8" stroke="#D4C090" stroke-width="0.8" opacity="0.6"/>
+    </pattern>
+    <!-- Inflammatory pattern (left - PDLLA side) -->
+    <pattern id="inflam" patternUnits="userSpaceOnUse" width="18" height="18">
+      <circle cx="9" cy="9" r="3.5" fill="#E8A0A0" opacity="0.35" stroke="#C05050" stroke-width="0.6"/>
+    </pattern>
+    <!-- Background -->
+    <rect width="1200" height="820" fill="#F7F4EE"/>
+    <!-- Drop shadow for panels -->
+    <filter id="panelShadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#00000022"/>
+    </filter>
+  </defs>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- HEADER BAR -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <rect x="0" y="0" width="1200" height="68" fill="#1C2D4A"/>
+  <rect x="0" y="64" width="1200" height="4" fill="#3A7CA5"/>
+
+  <text x="600" y="28" font-size="15" font-family="Georgia, serif" font-weight="bold"
+        fill="#FFFFFF" text-anchor="middle" letter-spacing="1.5">
+    COMPARATIVE HISTOLOGY — SKIN BOOSTER MECHANISMS
+  </text>
+  <text x="600" y="50" font-size="13" font-family="Georgia, serif"
+        fill="#A8C4D8" text-anchor="middle">
+    눈밑 진피 내 스킨부스터 결절 발생 기전 비교 / 청담 멜로우 클리닉 · 피부복원소
+  </text>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- LEFT PANEL HEADER — 쥬베룩 (PDLLA) -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <rect x="30" y="80" width="530" height="44" rx="4" fill="#7B2D2D"/>
+  <text x="295" y="97" font-size="13" font-family="Georgia, serif" font-weight="bold"
+        fill="#FFFFFF" text-anchor="middle" letter-spacing="0.5">
+    Fig. A — PDLLA 기반 스킨부스터 (쥬베룩)
+  </text>
+  <text x="295" y="115" font-size="10.5" font-family="Georgia, serif"
+        fill="#FFCCCC" text-anchor="middle">
+    Polylactic Acid Microsphere / 이물 반응성 결절 형성
+  </text>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- RIGHT PANEL HEADER — 리투오 파인 (ECM) -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <rect x="640" y="80" width="530" height="44" rx="4" fill="#1A4A3A"/>
+  <text x="905" y="97" font-size="13" font-family="Georgia, serif" font-weight="bold"
+        fill="#FFFFFF" text-anchor="middle" letter-spacing="0.5">
+    Fig. B — ECM 기반 스킨부스터 (리투오 파인)
+  </text>
+  <text x="905" y="115" font-size="10.5" font-family="Georgia, serif"
+        fill="#AADEC8" text-anchor="middle">
+    hADM-derived Extracellular Matrix / 생체적합 자연 통합
+  </text>
+
+  <!-- CENTER DIVIDER -->
+  <line x1="600" y1="68" x2="600" y2="750" stroke="#1C2D4A" stroke-width="2" stroke-dasharray="6,4" opacity="0.4"/>
+  <rect x="587" y="390" width="26" height="26" rx="3" fill="#1C2D4A" opacity="0.08"/>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- SKIN SURFACE LINE (both sides) -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- Skin surface undulation - left -->
+  <path d="M30,148 Q80,142 130,148 Q180,154 230,148 Q280,142 330,148 Q380,154 430,148 Q480,142 530,148 Q555,151 560,148"
+        fill="none" stroke="#8B6355" stroke-width="2"/>
+  <!-- Skin surface undulation - right -->
+  <path d="M640,148 Q665,151 670,148 Q720,142 770,148 Q820,154 870,148 Q920,142 970,148 Q1020,154 1070,148 Q1120,142 1170,148"
+        fill="none" stroke="#8B6355" stroke-width="2"/>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- LAYER FILLS — LEFT PANEL -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- Stratum corneum L -->
+  <rect x="30" y="136" width="530" height="18" fill="url(#hatch)" opacity="0.85"/>
+  <rect x="30" y="136" width="530" height="18" fill="#E8D5B7" opacity="0.45"/>
+
+  <!-- Epidermis L -->
+  <rect x="30" y="154" width="530" height="38" fill="#F0C090" opacity="0.55"/>
+  <rect x="30" y="154" width="530" height="38" fill="url(#epidermis)" opacity="0.6"/>
+
+  <!-- Papillary dermis L -->
+  <rect x="30" y="192" width="530" height="70" fill="#E8B080" opacity="0.35"/>
+  <rect x="30" y="192" width="530" height="70" fill="url(#papillary)" opacity="0.6"/>
+
+  <!-- Reticular dermis L — with inflammation -->
+  <rect x="30" y="262" width="530" height="180" fill="#DDA870" opacity="0.28"/>
+  <rect x="30" y="262" width="530" height="180" fill="url(#collagen)" opacity="0.55"/>
+  <rect x="30" y="262" width="530" height="180" fill="url(#inflam)" opacity="0.5"/>
+
+  <!-- Hypodermis L -->
+  <rect x="30" y="442" width="530" height="80" fill="#F0E0B0" opacity="0.5"/>
+  <rect x="30" y="442" width="530" height="80" fill="url(#fat)" opacity="0.7"/>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- LAYER FILLS — RIGHT PANEL -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- Stratum corneum R -->
+  <rect x="640" y="136" width="530" height="18" fill="url(#hatch)" opacity="0.85"/>
+  <rect x="640" y="136" width="530" height="18" fill="#E8D5B7" opacity="0.45"/>
+
+  <!-- Epidermis R -->
+  <rect x="640" y="154" width="530" height="38" fill="#F0C090" opacity="0.55"/>
+  <rect x="640" y="154" width="530" height="38" fill="url(#epidermis)" opacity="0.6"/>
+
+  <!-- Papillary dermis R -->
+  <rect x="640" y="192" width="530" height="70" fill="#E8B080" opacity="0.35"/>
+  <rect x="640" y="192" width="530" height="70" fill="url(#papillary)" opacity="0.6"/>
+
+  <!-- Reticular dermis R — healthy collagen -->
+  <rect x="640" y="262" width="530" height="180" fill="#DDA870" opacity="0.28"/>
+  <rect x="640" y="262" width="530" height="180" fill="url(#collagen)" opacity="0.7"/>
+
+  <!-- Hypodermis R -->
+  <rect x="640" y="442" width="530" height="80" fill="#F0E0B0" opacity="0.5"/>
+  <rect x="640" y="442" width="530" height="80" fill="url(#fat)" opacity="0.7"/>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- LAYER LABEL LINES (right side labels) -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- Stratum Corneum -->
+  <line x1="1176" y1="145" x2="1196" y2="145" stroke="#4A3828" stroke-width="1"/>
+  <text x="1198" y="141" font-size="8.5" font-family="Georgia, serif" fill="#2C1E14" font-style="italic">각질층</text>
+  <text x="1198" y="151" font-size="7.5" font-family="Georgia, serif" fill="#6A5040">Stratum Corneum</text>
+
+  <!-- Epidermis -->
+  <line x1="1176" y1="173" x2="1196" y2="173" stroke="#4A3828" stroke-width="1"/>
+  <text x="1198" y="169" font-size="8.5" font-family="Georgia, serif" fill="#2C1E14" font-style="italic">표피</text>
+  <text x="1198" y="179" font-size="7.5" font-family="Georgia, serif" fill="#6A5040">Epidermis</text>
+
+  <!-- Papillary dermis -->
+  <line x1="1176" y1="227" x2="1196" y2="227" stroke="#4A3828" stroke-width="1"/>
+  <text x="1198" y="222" font-size="8.5" font-family="Georgia, serif" fill="#2C1E14" font-style="italic">유두진피</text>
+  <text x="1198" y="233" font-size="7.5" font-family="Georgia, serif" fill="#6A5040">Papillary Dermis</text>
+
+  <!-- Reticular dermis -->
+  <line x1="1176" y1="352" x2="1196" y2="352" stroke="#4A3828" stroke-width="1"/>
+  <text x="1198" y="347" font-size="8.5" font-family="Georgia, serif" fill="#2C1E14" font-style="italic">망상진피</text>
+  <text x="1198" y="358" font-size="7.5" font-family="Georgia, serif" fill="#6A5040">Reticular Dermis</text>
+
+  <!-- Hypodermis -->
+  <line x1="1176" y1="482" x2="1196" y2="482" stroke="#4A3828" stroke-width="1"/>
+  <text x="1198" y="477" font-size="8.5" font-family="Georgia, serif" fill="#2C1E14" font-style="italic">피하지방조직</text>
+  <text x="1198" y="488" font-size="7.5" font-family="Georgia, serif" fill="#6A5040">Hypodermis</text>
+
+  <!-- Layer boundary lines -->
+  <line x1="30" y1="154" x2="1170" y2="154" stroke="#A08060" stroke-width="0.6" stroke-dasharray="4,3" opacity="0.5"/>
+  <line x1="30" y1="192" x2="1170" y2="192" stroke="#A08060" stroke-width="0.6" stroke-dasharray="4,3" opacity="0.5"/>
+  <line x1="30" y1="262" x2="1170" y2="262" stroke="#A08060" stroke-width="0.8" stroke-dasharray="5,3" opacity="0.5"/>
+  <line x1="30" y1="442" x2="1170" y2="442" stroke="#A08060" stroke-width="0.6" stroke-dasharray="4,3" opacity="0.5"/>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- LEFT — PDLLA NODULE MECHANISM -->
+  <!-- ══════════════════════════════════════════════════ -->
+
+  <!-- Injection needle L -->
+  <rect x="218" y="124" width="8" height="80" rx="1" fill="#B8C8D8" stroke="#7090A8" stroke-width="1"/>
+  <polygon points="218,204 226,204 222,220" fill="#90A8B8" stroke="#607888" stroke-width="0.8"/>
+  <rect x="216" y="118" width="12" height="10" rx="2" fill="#D0DDE8" stroke="#90A8C0" stroke-width="1"/>
+  <!-- Injection depth marker -->
+  <line x1="228" y1="210" x2="248" y2="210" stroke="#7B2D2D" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="250" y="213" font-size="8" font-family="Georgia, serif" fill="#7B2D2D">주입점</text>
+
+  <!-- PDLLA particles cluster (angular hexagons) -->
+  <!-- Central nodule cluster -->
+  <g opacity="0.9">
+    <!-- Outer inflammatory ring -->
+    <circle cx="295" cy="330" r="62" fill="#E8CCCC" stroke="#C06060" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.5"/>
+    <circle cx="295" cy="330" r="48" fill="#F0D8D8" stroke="#C05050" stroke-width="1" opacity="0.4"/>
+
+    <!-- PDLLA microspheres (angular) -->
+    <polygon points="275,315 285,308 295,315 295,327 285,334 275,327" fill="#D44040" stroke="#A02020" stroke-width="1.2" opacity="0.85"/>
+    <polygon points="292,310 302,303 312,310 312,322 302,329 292,322" fill="#CC3838" stroke="#9A1818" stroke-width="1.2" opacity="0.8"/>
+    <polygon points="258,325 268,318 278,325 278,337 268,344 258,337" fill="#D84848" stroke="#A82828" stroke-width="1.2" opacity="0.8"/>
+    <polygon points="280,338 290,331 300,338 300,350 290,357 280,350" fill="#D04040" stroke="#A01818" stroke-width="1.2" opacity="0.8"/>
+    <polygon points="300,330 310,323 320,330 320,342 310,349 300,342" fill="#CC3030" stroke="#9C1010" stroke-width="1.2" opacity="0.8"/>
+    <polygon points="265,342 275,335 285,342 285,354 275,361 265,354" fill="#D44848" stroke="#A42828" stroke-width="1.2" opacity="0.75"/>
+
+    <!-- Macrophages (rounded, dark red cells) -->
+    <circle cx="248" cy="308" r="9" fill="#B03030" stroke="#802020" stroke-width="1" opacity="0.8"/>
+    <circle cx="248" cy="308" r="4" fill="#D04040" opacity="0.6"/>
+    <circle cx="328" cy="305" r="9" fill="#B03030" stroke="#802020" stroke-width="1" opacity="0.8"/>
+    <circle cx="328" cy="305" r="4" fill="#D04040" opacity="0.6"/>
+    <circle cx="238" cy="345" r="8" fill="#B03030" stroke="#802020" stroke-width="1" opacity="0.8"/>
+    <circle cx="238" cy="345" r="3.5" fill="#D04040" opacity="0.6"/>
+    <circle cx="335" cy="350" r="9" fill="#B03030" stroke="#802020" stroke-width="1" opacity="0.8"/>
+    <circle cx="335" cy="350" r="4" fill="#D04040" opacity="0.6"/>
+    <circle cx="260" cy="368" r="7.5" fill="#B03030" stroke="#802020" stroke-width="1" opacity="0.8"/>
+    <circle cx="310" cy="365" r="8" fill="#B03030" stroke="#802020" stroke-width="1" opacity="0.8"/>
+
+    <!-- Fibrous capsule lines -->
+    <path d="M248,290 Q270,280 295,285 Q320,280 340,290" fill="none" stroke="#904040" stroke-width="1.5" opacity="0.6"/>
+    <path d="M235,360 Q265,378 295,375 Q325,378 355,360" fill="none" stroke="#904040" stroke-width="1.5" opacity="0.6"/>
+  </g>
+
+  <!-- Surface nodule bulge (L) -->
+  <path d="M230,148 Q255,130 295,126 Q335,130 360,148"
+        fill="#E8C0B0" stroke="#8B6355" stroke-width="1.8" opacity="0.9"/>
+  <!-- Nodule shading -->
+  <ellipse cx="295" cy="134" rx="48" ry="12" fill="#E0B0A0" opacity="0.5"/>
+  <!-- Nodule label -->
+  <line x1="295" y1="124" x2="295" y2="106" stroke="#7B2D2D" stroke-width="1"/>
+  <text x="295" y="102" font-size="9" font-family="Georgia, serif" fill="#7B2D2D" text-anchor="middle" font-style="italic">결절 (Nodule)</text>
+
+  <!-- Disrupted collagen fibers L -->
+  <path d="M160,280 Q175,274 190,280 Q205,286 220,280" fill="none" stroke="#C07050" stroke-width="1" opacity="0.5" stroke-dasharray="3,2"/>
+  <path d="M160,295 Q175,289 190,295 Q205,301 215,295" fill="none" stroke="#C07050" stroke-width="1" opacity="0.5" stroke-dasharray="3,2"/>
+  <path d="M370,275 Q385,269 400,275 Q415,281 430,275" fill="none" stroke="#C07050" stroke-width="1" opacity="0.5" stroke-dasharray="3,2"/>
+
+  <!-- Arrow: mechanism L -->
+  <text x="100" y="310" font-size="8.5" font-family="Georgia, serif" fill="#7B2D2D" font-style="italic">이물 반응</text>
+  <text x="100" y="322" font-size="8.5" font-family="Georgia, serif" fill="#7B2D2D" font-style="italic">Inflammatory</text>
+  <text x="100" y="334" font-size="8.5" font-family="Georgia, serif" fill="#7B2D2D" font-style="italic">Response</text>
+  <line x1="155" y1="318" x2="228" y2="318" stroke="#7B2D2D" stroke-width="1" marker-end="url(#arrowRed)"/>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- RIGHT — ECM NATURAL INTEGRATION -->
+  <!-- ══════════════════════════════════════════════════ -->
+
+  <!-- Injection needle R -->
+  <rect x="828" y="124" width="8" height="80" rx="1" fill="#B8C8D8" stroke="#7090A8" stroke-width="1"/>
+  <polygon points="828,204 836,204 832,220" fill="#90A8B8" stroke="#607888" stroke-width="0.8"/>
+  <rect x="826" y="118" width="12" height="10" rx="2" fill="#D0DDE8" stroke="#90A8C0" stroke-width="1"/>
+  <line x1="838" y1="210" x2="858" y2="210" stroke="#1A4A3A" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="860" y="213" font-size="8" font-family="Georgia, serif" fill="#1A4A3A">주입점</text>
+
+  <!-- ECM fibril network -->
+  <g opacity="0.88">
+    <!-- ECM distribution zone (soft, no boundary) -->
+    <ellipse cx="830" cy="330" rx="100" ry="70" fill="#C8E8D8" opacity="0.25"/>
+
+    <!-- Collagen fibrils network (natural wavy) -->
+    <path d="M720,295 Q735,288 750,295 Q765,302 780,295 Q795,288 810,295 Q825,302 840,295 Q855,288 870,295 Q885,302 900,295 Q915,288 930,295" fill="none" stroke="#3A8060" stroke-width="1.4" opacity="0.7"/>
+    <path d="M720,310 Q735,303 750,310 Q765,317 780,310 Q795,303 810,310 Q825,317 840,310 Q855,303 870,310 Q885,317 900,310 Q915,303 930,310" fill="none" stroke="#3A8060" stroke-width="1.2" opacity="0.65"/>
+    <path d="M720,325 Q740,318 760,325 Q780,332 800,325 Q820,318 840,325 Q860,332 880,325 Q900,318 920,325 Q940,332 960,325" fill="none" stroke="#2E7054" stroke-width="1.4" opacity="0.7"/>
+    <path d="M720,342 Q740,335 760,342 Q780,349 800,342 Q820,335 840,342 Q860,349 880,342 Q900,335 920,342 Q940,349 960,342" fill="none" stroke="#2E7054" stroke-width="1.2" opacity="0.6"/>
+    <path d="M720,358 Q735,351 750,358 Q765,365 780,358 Q795,351 810,358 Q825,365 840,358 Q855,351 870,358 Q885,365 900,358 Q915,351 930,358" fill="none" stroke="#3A8060" stroke-width="1.2" opacity="0.65"/>
+    <path d="M720,374 Q740,367 760,374 Q780,381 800,374 Q820,367 840,374 Q860,381 880,374 Q900,367 920,374" fill="none" stroke="#2E7054" stroke-width="1" opacity="0.55"/>
+
+    <!-- Cross-linked ECM nodes -->
+    <circle cx="750" cy="307" r="4.5" fill="#2E8060" stroke="#1A6040" stroke-width="1" opacity="0.8"/>
+    <circle cx="790" cy="318" r="4" fill="#2E8060" stroke="#1A6040" stroke-width="1" opacity="0.8"/>
+    <circle cx="830" cy="305" r="5" fill="#2E8060" stroke="#1A6040" stroke-width="1" opacity="0.8"/>
+    <circle cx="870" cy="312" r="4.5" fill="#2E8060" stroke="#1A6040" stroke-width="1" opacity="0.8"/>
+    <circle cx="910" cy="300" r="4" fill="#2E8060" stroke="#1A6040" stroke-width="1" opacity="0.8"/>
+    <circle cx="760" cy="345" r="4.5" fill="#2E8060" stroke="#1A6040" stroke-width="1" opacity="0.8"/>
+    <circle cx="805" cy="352" r="5" fill="#2E8060" stroke="#1A6040" stroke-width="1" opacity="0.8"/>
+    <circle cx="850" cy="340" r="4" fill="#2E8060" stroke="#1A6040" stroke-width="1" opacity="0.8"/>
+    <circle cx="895" cy="350" r="4.5" fill="#2E8060" stroke="#1A6040" stroke-width="1" opacity="0.8"/>
+
+    <!-- Fibroblasts (spindle-shaped) -->
+    <ellipse cx="775" cy="330" rx="16" ry="6" fill="#4AAA80" stroke="#2A7A5A" stroke-width="1" opacity="0.8" transform="rotate(-15,775,330)"/>
+    <circle cx="775" cy="330" r="3.5" fill="#2A7A5A" opacity="0.9"/>
+    <!-- Extensions -->
+    <line x1="762" y1="327" x2="748" y2="322" stroke="#2A7A5A" stroke-width="0.9" opacity="0.7"/>
+    <line x1="788" y1="333" x2="802" y2="338" stroke="#2A7A5A" stroke-width="0.9" opacity="0.7"/>
+
+    <ellipse cx="860" cy="335" rx="14" ry="5.5" fill="#4AAA80" stroke="#2A7A5A" stroke-width="1" opacity="0.8" transform="rotate(12,860,335)"/>
+    <circle cx="860" cy="335" r="3" fill="#2A7A5A" opacity="0.9"/>
+    <line x1="847" y1="332" x2="834" y2="328" stroke="#2A7A5A" stroke-width="0.9" opacity="0.7"/>
+    <line x1="873" y1="338" x2="886" y2="342" stroke="#2A7A5A" stroke-width="0.9" opacity="0.7"/>
+
+    <ellipse cx="820" cy="365" rx="15" ry="5.5" fill="#4AAA80" stroke="#2A7A5A" stroke-width="1" opacity="0.8" transform="rotate(-8,820,365)"/>
+    <circle cx="820" cy="365" r="3.5" fill="#2A7A5A" opacity="0.9"/>
+  </g>
+
+  <!-- Surface flat (R) — no nodule -->
+  <line x1="640" y1="148" x2="1170" y2="148" stroke="#8B6355" stroke-width="2"/>
+  <text x="832" y="102" font-size="9" font-family="Georgia, serif" fill="#1A4A3A" text-anchor="middle" font-style="italic">정상 표면 (Normal Surface)</text>
+  <line x1="832" y1="104" x2="832" y2="135" stroke="#1A4A3A" stroke-width="1"/>
+  <circle cx="832" cy="148" r="3" fill="#1A4A3A"/>
+
+  <!-- Healthy collagen label R -->
+  <text x="950" y="315" font-size="8.5" font-family="Georgia, serif" fill="#1A4A3A" font-style="italic">자가 콜라겐</text>
+  <text x="950" y="327" font-size="8.5" font-family="Georgia, serif" fill="#1A4A3A" font-style="italic">생성 활성화</text>
+  <text x="950" y="339" font-size="7.5" font-family="Georgia, serif" fill="#2E6050">New Collagen</text>
+  <text x="950" y="350" font-size="7.5" font-family="Georgia, serif" fill="#2E6050">Synthesis</text>
+  <line x1="948" y1="330" x2="920" y2="330" stroke="#1A4A3A" stroke-width="1" marker-end="url(#arrowGreen)"/>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- MECHANISM SUMMARY BOXES (bottom) -->
+  <!-- ══════════════════════════════════════════════════ -->
+
+  <!-- Left mechanism box -->
+  <rect x="30" y="534" width="530" height="90" rx="5" fill="#FFF0F0" stroke="#C06060" stroke-width="1.2" filter="url(#panelShadow)"/>
+  <rect x="30" y="534" width="8" height="90" rx="5" fill="#C06060"/>
+  <text x="52" y="552" font-size="10" font-family="Georgia, serif" font-weight="bold" fill="#7B1A1A">결절 발생 기전 (PDLLA)</text>
+  <text x="52" y="567" font-size="9" font-family="Georgia, serif" fill="#5A2020">① PDLLA 합성 입자 주입 → 이물질로 인식</text>
+  <text x="52" y="581" font-size="9" font-family="Georgia, serif" fill="#5A2020">② 대식세포(Macrophage) 집결 → 만성 염증 반응</text>
+  <text x="52" y="595" font-size="9" font-family="Georgia, serif" fill="#5A2020">③ 섬유성 피막(Fibrous Capsule) 형성 → 결절</text>
+  <text x="52" y="609" font-size="9" font-family="Georgia, serif" fill="#5A2020">④ 눈밑처럼 얇은 피부에서 표면 돌출 가능성 ↑</text>
+
+  <!-- Right mechanism box -->
+  <rect x="640" y="534" width="530" height="90" rx="5" fill="#F0FFF8" stroke="#2E8060" stroke-width="1.2" filter="url(#panelShadow)"/>
+  <rect x="640" y="534" width="8" height="90" rx="5" fill="#2E8060"/>
+  <text x="662" y="552" font-size="10" font-family="Georgia, serif" font-weight="bold" fill="#1A4A30">자연 통합 기전 (ECM / 리투오 파인)</text>
+  <text x="662" y="567" font-size="9" font-family="Georgia, serif" fill="#1A4A30">① hADM 유래 ECM 주입 → 자가 조직과 동일 성분 인식</text>
+  <text x="662" y="581" font-size="9" font-family="Georgia, serif" fill="#1A4A30">② 이물 반응 無 → 섬유아세포(Fibroblast) 자연 활성</text>
+  <text x="662" y="595" font-size="9" font-family="Georgia, serif" fill="#1A4A30">③ 자가 콜라겐·엘라스틴 합성 촉진 → 진피 재생</text>
+  <text x="662" y="609" font-size="9" font-family="Georgia, serif" fill="#1A4A30">④ 입자 미세화(Fine) → 얇은 눈밑 진피에 균일 분포</text>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- COMPARISON KEY BADGE -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <rect x="440" y="536" width="320" height="86" rx="5" fill="#1C2D4A" opacity="0.95" filter="url(#panelShadow)"/>
+  <text x="600" y="554" font-size="9.5" font-family="Georgia, serif" fill="#AACCE0" text-anchor="middle" letter-spacing="0.5">KEY COMPARISON</text>
+  <!-- Left indicator -->
+  <rect x="452" y="562" width="12" height="12" rx="2" fill="#C06060"/>
+  <text x="470" y="572" font-size="9" font-family="Georgia, serif" fill="#FFCCCC">PDLLA 합성 성분 (이물 반응성)</text>
+  <rect x="452" y="580" width="12" height="12" rx="2" fill="#D84040"/>
+  <text x="470" y="590" font-size="9" font-family="Georgia, serif" fill="#FFAAAA">대식세포 / 결절 형성</text>
+  <!-- Right indicator -->
+  <rect x="452" y="598" width="12" height="12" rx="2" fill="#2E8060"/>
+  <text x="470" y="608" font-size="9" font-family="Georgia, serif" fill="#AADEC8">ECM 생체 성분 (생체적합)</text>
+  <rect x="452" y="614" width="12" height="12" rx="2" fill="#4AAA80"/>
+  <text x="470" y="624" font-size="8.5" font-family="Georgia, serif" fill="#AADEC8">섬유아세포 / 자연 통합</text>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- FOOTER -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <rect x="0" y="634" width="1200" height="3" fill="#3A7CA5" opacity="0.5"/>
+  <rect x="0" y="637" width="1200" height="183" fill="#1C2D4A"/>
+
+  <!-- Figure caption -->
+  <text x="60" y="660" font-size="10" font-family="Georgia, serif" font-weight="bold" fill="#AACCE0" letter-spacing="0.5">
+    Fig. 1.
+  </text>
+  <text x="100" y="660" font-size="10" font-family="Georgia, serif" fill="#D0DDE8">
+    눈밑 진피 내 스킨부스터 종류별 반응 비교. (A) PDLLA 기반 제제(쥬베룩)는 합성 성분으로 인한 이물 반응을
+  </text>
+  <text x="60" y="676" font-size="10" font-family="Georgia, serif" fill="#D0DDE8">
+    유발하여 대식세포 집결 및 섬유성 피막 형성 후 결절로 발전할 수 있음. (B) hADM 유래 ECM 기반 제제(리투오 파인)는
+  </text>
+  <text x="60" y="692" font-size="10" font-family="Georgia, serif" fill="#D0DDE8">
+    생체적합 성분으로 이물 반응 없이 섬유아세포 활성화 및 자가 콜라겐 합성을 촉진하며 결절 형성 위험이 현저히 낮음.
+  </text>
+  <text x="60" y="712" font-size="9.5" font-family="Georgia, serif" fill="#7898A8" font-style="italic">
+    Comparative histology of intradermal skin booster responses in the periorbital region. Illustrated for educational purposes.
+  </text>
+
+  <!-- Legend -->
+  <rect x="60" y="728" width="10" height="10" rx="2" fill="#C06060"/>
+  <text x="76" y="737" font-size="9" font-family="Georgia, serif" fill="#A0B8C8">PDLLA Microsphere (합성)</text>
+  <rect x="60" y="744" width="10" height="10" rx="2" fill="#B03030"/>
+  <text x="76" y="753" font-size="9" font-family="Georgia, serif" fill="#A0B8C8">Macrophage (대식세포)</text>
+  <rect x="240" y="728" width="10" height="10" rx="2" fill="#2E8060"/>
+  <text x="256" y="737" font-size="9" font-family="Georgia, serif" fill="#A0B8C8">ECM Matrix Node (교차결합점)</text>
+  <rect x="240" y="744" width="10" height="10" rx="2" fill="#4AAA80"/>
+  <text x="256" y="753" font-size="9" font-family="Georgia, serif" fill="#A0B8C8">Fibroblast (섬유아세포)</text>
+  <rect x="460" y="728" width="10" height="10" rx="2" fill="#E8B080"/>
+  <text x="476" y="737" font-size="9" font-family="Georgia, serif" fill="#A0B8C8">진피 (Dermis)</text>
+  <rect x="460" y="744" width="10" height="10" rx="2" fill="#F0E0B0"/>
+  <text x="476" y="753" font-size="9" font-family="Georgia, serif" fill="#A0B8C8">피하지방 (Hypodermis)</text>
+
+  <!-- Source -->
+  <text x="1140" y="760" font-size="9" font-family="Georgia, serif" fill="#5A7888" text-anchor="end" font-style="italic">
+    © 청담 멜로우 클리닉 · 피부복원소 · 박복원 피부과전문의
+  </text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7B2D2D"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto">
+      <path d="M8,0 L8,6 L0,3 z" fill="#1A4A3A"/>
+    </marker>
+  </defs>
+
+</svg>
+</body>
+</html>
